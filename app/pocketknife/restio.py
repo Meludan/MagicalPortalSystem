@@ -16,7 +16,11 @@ POSTMAN_SCHEMA = "https://schema.getpostman.com/json/collection/v2.1.0/collectio
 
 DEVICE_KEYS = ("host", "port", "https", "insecure", "auth", "user", "header", "secret")
 PRESET_KEYS = ("group", "name", "method", "path", "body_type", "body", "confirm", "help", "headers")
-BUILTIN_NAMES = {"Generic REST device", "Crestron VC-4 (Virtual Control)", "Crestron DM NVX"}
+try:
+    from restcore import BUILTIN_PROFILES as _BP
+    BUILTIN_NAMES = {p["name"] for p in _BP}
+except Exception:
+    BUILTIN_NAMES = {"Generic REST device", "Crestron VC-4 (Virtual Control)", "Crestron DM NVX"}
 _PH = re.compile(r"\$\{([^:|}{]+?)(?::([a-z]+))?(?:\|([^}]*))?\}")      # same syntax as restcore
 _PM_VAR = re.compile(r"\{\{\s*([^{}$][^{}]*?)\s*\}\}")                  # {{var}} but not {{$guid}}
 

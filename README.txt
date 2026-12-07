@@ -1,8 +1,8 @@
-PORTAL SYSTEM v1.8.3  by Portal System  (Windows 10/11)
+PORTAL SYSTEM v1.8.4  by Portal System  (Windows 10/11)
 =======================================================
   Magical Portal System  - UDP stream control for BrightSign
   NetworkPocketknife     - UDP / TCP / Serial / SSH / REST API tools
-                           (with Crestron VC-4 and DM NVX commands)
+                           (17 built-in Crestron/Gallagher profiles)
   Both live in ONE window with two top tabs:  [Magical Portal]  [NetworkPocketknife]
 
 INSTALL / UPDATE
@@ -110,7 +110,11 @@ NETWORKPOCKETKNIFE (second top tab)
   Serial      COM port, baud, parity, flow control, DTR/RTS
   SSH         PuTTY-style terminal, saved sessions, key files
   REST API    profiles: Generic, Crestron VC-4 (token from VC-4 Settings > Tokens),
-              Crestron DM NVX (web-page user/password, login handled automatically)
+              Crestron DM NVX (web-page user/password, login handled automatically),
+              plus Crestron 4-Series, AirMedia 3, Automate VX, CEN-ODT-C-POE, DM NAX, Fusion,
+              HD-MDNXM-4KZ-E, HD-PS 401/402/621/622, Crestron Home OS, Media Player 2, TSW-70,
+              USB-SW, XiO Cloud and Gallagher Command Centre (port 8904, GGL-API-KEY header).
+              Commands marked UNVERIFIED in their help were built from the vendor's API pattern.
   YOUR OWN DEVICES: "Profile" button > New profile... (name, http/https, port, base path,
               login type). Then "New command..." under the command list, or build a request,
               test it and use "Save as command...". Right-click a command to edit, duplicate,

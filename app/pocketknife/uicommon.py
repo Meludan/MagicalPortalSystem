@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QCheckBox, QComboBox, QLineEdit, QSpinBox
 
 APP_NAME = "NetworkPocketknife"
 APP_COMPANY = "Portal System"
-APP_VERSION = "1.4"
+APP_VERSION = "1.5"
 
 
 

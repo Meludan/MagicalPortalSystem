@@ -533,11 +533,24 @@ NVX = {
           confirm="Reboot the device?",
           help="DeviceOperations/Reboot is the common CresNext reboot command; if your firmware "
                "answers 'property not supported', reboot from the web page instead."),
+        P("Status", "AV routes (routes only)", "GET", "/Device/AvRouting/Routes"),
+        P("Status", "XiO directory", "GET", "/Device/XioDirectory",
+          help="UNVERIFIED - built from the vendor's pattern; confirm on a live unit."),
+        P("Settings", "Set any property (partial JSON tree)", "POST", "/Device", "raw", "${CresNextJson}",
+          confirm="Send this change to the device?",
+          help='POST a partial tree, e.g. {"Device":{"DeviceInfo":{"Name":"Room1-TX"}}}.'),
         P("Session", "Log out", "GET", "/logout"),
     ],
 }
 
-BUILTIN_PROFILES = [GENERIC, VC4, NVX]
+try:
+    from restprofiles_extra import EXTRA_PROFILES
+except Exception:                                   # never let a bad data file stop the app
+    EXTRA_PROFILES = []
+
+BUILTIN_PROFILES = [GENERIC, VC4, NVX] + [p for p in EXTRA_PROFILES if p.get("name") not in
+                                          ("Generic REST device", "Crestron VC-4 (Virtual Control)",
+                                           "Crestron DM NVX")]
 
 
 def profiles_dir(appdata):

@@ -1098,7 +1098,7 @@ class RestTab(QWidget):
             it.setData(Qt.ItemDataRole.UserRole, p["name"])
             lst.addItem(it)
         v.addWidget(lst, 1)
-        with_builtin = QCheckBox("Include full copies of the built-in profiles (Generic, Crestron VC-4, Crestron DM NVX)")
+        with_builtin = QCheckBox("Include full copies of the built-in profiles (Crestron, Gallagher and Generic)")
         with_builtin.setChecked(True)
         with_builtin.setToolTip("Untick to save only your connections and ★ commands for them "
                                 "(the other PC has the built-in profiles already)")
